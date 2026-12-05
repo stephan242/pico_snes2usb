@@ -24,9 +24,10 @@ if (EXISTS ${picoVscode})
 endif()
 # ====================================================================================
 set(PICO_BOARD pico CACHE STRING "Board type")
+set(PICO_SDK_PATH ${USERHOME}/p/pico-sdk)
 
 # Pull in Raspberry Pi Pico SDK (must be before project)
-include(pico_sdk_import.cmake)
+include(${USERHOME}/p/pico-sdk/pico_sdk_init.cmake)
 
 project(pico_snes2USB C CXX ASM)
 
@@ -38,6 +39,8 @@ pico_sdk_init()
 cmake_minimum_required(VERSION 3.13)
 
 add_executable(pico_snes2USB)
+
+pico_enable_stdio_uart(pico_snes2USB 1) # TODO Remove before release
 
 target_sources(pico_snes2USB PUBLIC
         ${CMAKE_CURRENT_LIST_DIR}/main.c
